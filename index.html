@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بانوراما تاريخ الكنيسة · Church History Panorama</title>
+<meta name="description" content="دراسة شاملة ثنائية اللغة لتاريخ الكنيسة: النشأة، المجامع، الانشقاقات، الطوائف، الجماعات الحديثة، الأسرار، الكرازة، مع أداة مقارنة بين الطوائف. A bilingual study of church history with a denomination comparison tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Same system as "Panorama of the Old Testament": manuscript feel, coloured header band, gold rule,
+   nav column, reading column, gallery of lecture slides. Wine-red band to tell the two studies apart. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140e12);--ink:light-dark(#1d1418,#efe8ea);--mute:light-dark(#655a5e,#b3a6ab);--lapis:light-dark(#7a1f2e,#f0a5b1);--link:light-dark(#1d3d96,#9fb4ff);--band:light-dark(#6d1a29,#3b0f18);--red:light-dark(#b3261e,#ff8b80);--gold:light-dark(#b8891f,#e2b956);--panel:light-dark(#f7f3f0,#21171b);--line:light-dark(#e6ddd8,#3a2c31);--hl:light-dark(#ffe9a8,#5b4710);--yes:light-dark(#1e7b3c,#6fd38f);--no:light-dark(#9aa0a6,#6b6f75)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font,"Times New Roman"),Times,"Liberation Serif",serif;font-size:var(--fs,17px);line-height:1.8;overflow-x:clip}
+a{color:var(--link)}
+h1,h2,h3,h4{font-family:var(--hfont,"Times New Roman"),Times,"Liberation Serif",serif;line-height:1.3;text-wrap:balance}
+header{background:var(--band);color:#fff;padding:22px max(5vw,16px) 26px;border-bottom:3px solid var(--gold)}
+.top{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:14px 32px;align-items:end}
+header h1{margin:0;font-size:calc(clamp(28px,4.2vw,44px)*var(--hz,1));font-weight:700}
+header h1 a{color:#fff;text-decoration:none}
+header p{margin:4px 0 0;color:#f1dfe2;font-size:16px}
+.tools{display:flex;gap:10px;align-items:center;position:relative}
+.sbox{position:relative;flex:1}
+.sbox input{width:100%;font:inherit;font-size:17px;padding:11px 46px 11px 14px;border-radius:10px;border:2px solid transparent;background:#fff;color:#1d1418;min-height:48px}
+[dir=ltr] .sbox input{padding:11px 14px 11px 46px}
+.sbox input:focus{outline:none;border-color:var(--gold)}
+.sbox svg{position:absolute;right:14px;top:14px;width:20px;height:20px;stroke:#655a5e}
+[dir=ltr] .sbox svg{right:auto;left:14px}
+.hbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);white-space:nowrap;font-weight:700}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(5vw,16px);display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:22px 0 40px}
+nav h4{margin:18px 0 4px;font-size:14px;color:var(--gold);font-weight:700}
+nav a{display:block;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:16px;line-height:1.5}
+nav a:hover{background:var(--panel)}
+nav a.on{background:var(--lapis);color:var(--bg)}
+nav a.tool{font-weight:700;color:var(--lapis)}
+nav a.tool.on{color:var(--bg)}
+.menu{display:none}
+main{padding:26px 0 70px}
+.crumb{color:var(--gold);font-size:15px;margin:0}
+main h2.title{font-size:calc(clamp(28px,3.8vw,42px)*var(--hz,1));margin:2px 0 6px;color:var(--lapis)}
+.sub{color:var(--mute);margin:0 0 18px;font-size:1.05em}
+.doc h1{font-size:calc(27px*var(--hz,1));margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--gold);color:var(--lapis)}
+.doc h2{font-size:calc(22px*var(--hz,1));margin:28px 0 8px}
+.doc h3{font-size:calc(19px*var(--hz,1));margin:22px 0 6px}
+.doc p,.doc li{max-width:76ch}
+.doc ul,.doc ol{padding-inline-start:26px}
+.doc blockquote{margin:14px 0;padding:6px 16px;border-inline-start:3px solid var(--gold);background:var(--panel);border-radius:0 10px 10px 0;max-width:76ch}
+[dir=rtl] .doc blockquote{border-radius:10px 0 0 10px}
+.note{color:var(--mute);font-size:.92em}
+.acro{list-style:none;padding:0!important}
+.acro b{display:inline-block;min-width:2.2em;color:var(--red);font-size:1.25em}
+.fig{margin:16px 0 22px;max-width:620px}
+.fig img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:zoom-in;display:block}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;font-size:.92em;line-height:1.6;min-width:min(100%,520px)}
+table.wide{min-width:820px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:start;vertical-align:top}
+th{background:var(--panel);font-weight:600}
+tbody th{white-space:nowrap}
+.flash{animation:fl 2.2s ease-out}
+@keyframes fl{from{background:var(--hl)}to{background:transparent}}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+.gal{margin:0 0 26px;background:var(--panel);border-radius:14px;padding:14px}
+.galhd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.galhd span{color:var(--mute);font-size:15px}
+button{font:inherit;font-size:15px;min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:0 14px}
+button:hover{border-color:var(--lapis)}
+button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.strip img{width:100%;max-height:72vh;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line);display:block;cursor:zoom-in}
+.gnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.gnav button{min-width:64px;min-height:52px;font-size:26px;line-height:1;border-radius:14px;background:var(--lapis);color:var(--bg);border:0}
+.gnav button:disabled{opacity:.3;cursor:default}
+.gnav output{font-size:18px;min-width:5.5em;text-align:center}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.dots button{min-width:30px;min-height:30px;padding:0;font-size:13px;border-radius:8px}
+.dots button.on{background:var(--lapis);color:var(--bg);border-color:var(--lapis)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,5,8,.94);display:none;flex-direction:column;justify-content:center;align-items:center;padding:12px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:calc(100% - 90px);object-fit:contain;background:#fff;border-radius:8px}
+.lb .gnav{color:#fff}
+.lb .x{position:absolute;top:10px;inset-inline-end:10px;background:#fff;color:#1d1418;border:0;font-size:22px;border-radius:50%}
+.fp{max-height:80vh;overflow:auto;position:absolute;z-index:40;top:100%;inset-inline-end:0;margin-top:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;width:min(330px,calc(100vw - 32px));box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}
+.fp.open{display:block}
+.fp label{display:block;font-size:15px;margin:0 0 4px;color:var(--mute)}
+.fp select{width:100%;font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;margin-bottom:12px}
+.fsz{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.fp fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 10px 6px;margin:0 0 10px}
+.fp legend{font-weight:700;color:var(--lapis);padding:0 6px}
+.fsz output{flex:1;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:48px;flex-wrap:wrap}
+.pn a{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;max-width:48%}
+.pn small{display:block;color:var(--mute)}
+.res{list-style:none;padding:0;margin:0}
+.res li{padding:12px 0;border-bottom:1px solid var(--line)}
+.res a{text-decoration:none;color:var(--ink);display:block}
+.res b{color:var(--lapis);font-weight:600;font-size:15px}
+.res p{margin:2px 0 0}
+.empty{color:var(--mute)}
+.lede{font-size:1.1em;max-width:66ch;margin:0 0 22px}
+.tl{margin:10px 0 8px}
+.tlband{display:flex;height:96px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.era{display:flex;flex-direction:column;justify-content:flex-end;padding:8px;color:#fff;text-decoration:none;border-inline-start:1px solid rgba(255,255,255,.35);font-family:var(--tfont,"Times New Roman"),Times,serif;line-height:1.25;font-size:calc(14px*var(--tz,1));min-width:62px;transition:filter .2s}
+.era:hover{filter:brightness(1.15)}
+.era small{font-size:calc(12.5px*var(--tz,1));opacity:.9}
+.tlax{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-top:4px;white-space:nowrap}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:24px 0}
+.ecard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-top:5px solid var(--c)}
+.ecard h3{margin:0 0 2px;font-family:var(--tfont,"Times New Roman"),Times,serif;font-size:calc(18px*var(--tz,1))}
+.ecard p{margin:0 0 6px;color:var(--mute);font-size:15px}
+.ecard a{display:inline-block;margin-block:2px;margin-inline-end:12px;font-size:16px}
+.ctas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:8px 0 24px}
+.cta{display:flex;gap:14px;align-items:center;background:var(--panel);border-radius:14px;padding:14px 16px;border-inline-start:5px solid var(--red);text-decoration:none;color:var(--ink)}
+.cta .ic{font-size:30px;color:var(--red)}
+.cta b{font-size:19px;font-weight:600}
+.cta span{display:block;color:var(--mute);font-size:15px}
+/* compare */
+.cmpbox{background:var(--panel);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.cmpbox h3{margin:0 0 8px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;user-select:none}
+.chip span:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--mute))}
+.chip input:checked+span{background:var(--lapis);color:var(--bg);border-color:var(--lapis)}
+.chip input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.presets button{min-height:38px;font-size:14px}
+.cgrp{margin:6px 0}
+.cgrp b{display:block;font-size:14px;color:var(--gold);margin-bottom:4px}
+table.cmp{min-width:0}
+table.cmp th:first-child{position:sticky;inset-inline-start:0;background:var(--panel);z-index:1;min-width:130px;white-space:normal}
+table.cmp thead th{position:sticky;top:0;z-index:2;color:#fff;background:var(--c);min-width:180px}
+table.cmp thead th:first-child{background:var(--band);color:#fff;z-index:3}
+table.cmp td{min-width:180px}
+table.cmp tr.gh th{background:var(--bg);color:var(--gold);font-weight:700;border-inline:0}
+.cmpwrap{max-height:80vh;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.cmpwrap table{margin:0;border:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mute);margin:10px 0}
+.sm{font-size:20px;text-align:center!important;vertical-align:middle!important}
+.sm.y{color:var(--yes)}.sm.n{color:var(--no)}.sm.o,.sm.r{color:var(--gold)}.sm.x{color:var(--red)}
+.tlf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.cent{margin:26px 0 8px;font-size:calc(20px*var(--hz,1));color:var(--lapis);border-bottom:1px solid var(--gold);padding-bottom:4px}
+.ev{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 14px;padding:8px 0;border-bottom:1px dashed var(--line);align-items:start}
+.ev .y{font-weight:700;white-space:nowrap}
+.ev .y:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-inline-end:8px}
+.ev a{text-decoration:none;color:var(--ink)}
+.ev a:hover{text-decoration:underline}
+.ev small{color:var(--c);font-weight:600;margin-inline-start:6px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding:18px max(5vw,16px);text-align:center}
+@media(max-width:900px){
+.wrap{grid-template-columns:minmax(0,1fr);gap:0}
+nav{display:none}
+.menu{display:block;margin-top:14px}
+.menu summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px}
+.menu nav{display:block;position:static;max-height:none;padding:6px 0 10px}
+.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.tlband{flex-direction:column;height:auto}
+.era{min-height:44px;flex-direction:row;justify-content:space-between;align-items:center;flex-grow:0!important;border-inline-start:0;border-top:1px solid rgba(255,255,255,.35)}
+.tlax{display:none}
+.pn a{max-width:100%;flex:1 1 100%}
+.ev{grid-template-columns:minmax(0,1fr)}
+.tools{flex-wrap:wrap}}
+@media print{header .tools,nav,.menu,.gal,.cmpbox,.pn,footer,.noprint{display:none!important}.wrap{display:block}.cmpwrap{max-height:none;overflow:visible}}
+@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6d1a29">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+<header>
+ <div class="top">
+  <div><h1><a href="#home" id="htitle">بانوراما تاريخ الكنيسة</a></h1><p id="hsub"></p></div>
+  <div class="tools">
+   <button type="button" class="hbtn" id="lang" aria-label="English">EN</button>
+   <button type="button" class="hbtn" id="fb" aria-expanded="false">Aa</button>
+   <div class="fp" id="fp" role="dialog"></div>
+   <form class="sbox" id="sf" role="search"><input id="q" type="search" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></form>
+  </div>
+ </div>
+</header>
+<div class="wrap">
+ <nav id="nav"></nav>
+ <main id="main"><p class="empty">…</p></main>
+</div>
+<div class="lb" id="lb" role="dialog"><button type="button" class="x" id="lbx">×</button><img id="lbi" alt=""><div class="gnav"><button type="button" id="lbp"></button><output id="lbc"></output><button type="button" id="lbn"></button></div></div>
+<footer id="foot"></footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AD='٠١٢٣٤٥٦٧٨٩';
+const T={
+ ar:{title:'بانوراما تاريخ الكنيسة',sub:'دراسة شاملة لنشأة الكنيسة وتاريخها وانشقاقاتها وطوائفها، مع أداة للمقارنة',search:'ابحث: نيقية، المعمودية، شهود يهوه…',font:'Aa الخط',lang:'EN',langL:'English',home:'الصفحة الرئيسية',tools:'أدوات الدراسة',tl:'الخط الزمني',cmp:'المقارنة بين الطوائف',sac:'الأسرار عند كل طائفة',menu:'كل الأقسام',prev:'السابق',next:'التالي',slides:'صور الشرح من المحاضرة',slidesN:n=>n+' صورة · اضغط على الصورة لتكبيرها',pimg:'الصورة السابقة',nimg:'الصورة التالية',close:'إغلاق',res:'نتائج البحث',nores:'لا توجد نتائج. جرّب كلمة أقصر أو اسمًا واحدًا.',hits:(n,m)=>n+' نتيجة'+(n>m?'، أول '+m+' منها':''),
+  fBody:'النصوص',fHead:'العناوين',fTl:'عناوين الخط الزمني',fType:'نوع الخط',fSize:'الحجم',fReset:'رجوع للافتراضي',dec:'تصغير',inc:'تكبير',devF:'خط الجهاز',
+  foot:'مبنية على محاضرات منهج تاريخ الكنيسة (خدمة القديس بولس الرسول للكرازة). الصور من شرائح المحاضرات الأصلية.',
+  heroT:'ألفا عام من تاريخ الكنيسة في صفحة واحدة',hero:(s,n)=>s+' قسمًا تغطي نشأة الكنيسة والمجامع والانشقاقات والطوائف والجماعات الحديثة والكرازة، مع '+n+' صورة شرح من المحاضرات. اضغط على أي فترة في الخط الزمني، أو استخدم أدوات المقارنة.',
+  ctaCmp:'قارن بين الطوائف',ctaCmpS:'اختر الطوائف والمعايير وشاهد النتيجة في جدول',ctaSac:'الأسرار السبعة',ctaSacS:'جدول الأسرار عند ١٣ كنيسة وجماعة',ctaTl:'الخط الزمني الكامل',ctaTlS:'أكثر من ١٢٠ حدثًا من يوم الخمسين حتى اليوم',
+  ad:'م',now:'اليوم',
+  cmpT:'أداة المقارنة بين الطوائف',cmpL:'اختر الكنائس أو الجماعات التي تريد مقارنتها، ثم اختر المعايير. يظهر الجدول مباشرة، ويمكن طباعته أو حفظه PDF.',pick:'١. اختر الطوائف',crits:'٢. اختر معايير المقارنة',all:'الكل',none:'لا شيء',print:'طباعة / PDF',crit:'المعيار',pickMore:'اختر طائفة واحدة على الأقل ومعيارًا واحدًا.',
+  pre:[['الأرثوذكسية والكاثوليكية والبروتستانتية',['coptic','eastern','catholic','baptist']],['العائلتان الأرثوذكسيتان',['coptic','eastern']],['الطوائف البروتستانتية',['lutheran','anglican','presbyterian','methodist','baptist','pentecostal']],['الأرثوذكسية والجماعات الحديثة',['coptic','adventist','jw','mormon','newage']]],
+  sacT:'الأسرار عند كل طائفة',sacL:'كيف تنظر كل كنيسة أو جماعة إلى الأسرار السبعة. اضغط على اسم الطائفة لفتح المقارنة الكاملة.',
+  leg:{y:'✔ سر كنسي يمنح النعمة',o:'○ فريضة رمزية',r:'◐ طقس يُمارس لكن لا يُعد سرًا',x:'✱ يُمارس بمعنى مختلف تمامًا',n:'— غير موجود'},meaning:'العدد والمفهوم',grp:'الطائفة',
+  tlT:'الخط الزمني لتاريخ الكنيسة',tlL:'كل الأحداث من الأقسام مرتبة زمنيًا. اختر نوع الأحداث، واضغط على أي حدث لفتح القسم الخاص به.',cent:c=>'القرن '+c,
+ },
+ en:{title:'Church History Panorama',sub:'A complete study of the Church’s origins, history, schisms and denominations, with a comparison tool',search:'Search: Nicaea, baptism, Jehovah…',font:'Aa Font',lang:'ع',langL:'العربية',home:'Home',tools:'Study tools',tl:'Timeline',cmp:'Compare denominations',sac:'Sacraments by church',menu:'All sections',prev:'Previous',next:'Next',slides:'Lecture slides',slidesN:n=>n+' slides · tap a slide to enlarge',pimg:'Previous slide',nimg:'Next slide',close:'Close',res:'Search results',nores:'No results. Try a shorter word or a single name.',hits:(n,m)=>n+' results'+(n>m?', first '+m+' shown':''),
+  fBody:'Body text',fHead:'Headings',fTl:'Timeline labels',fType:'Typeface',fSize:'Size',fReset:'Reset to default',dec:'Smaller',inc:'Larger',devF:'System font',
+  foot:'Based on the Church History course lectures (St Paul’s Coptic Mission Service). Images are the original lecture slides.',
+  heroT:'Two thousand years of church history on one page',hero:(s,n)=>s+' sections covering the Church’s origins, councils, schisms, denominations, modern groups and mission, with '+n+' lecture slides. Tap any era on the timeline, or use the comparison tools.',
+  ctaCmp:'Compare denominations',ctaCmpS:'Pick churches and criteria and see the result as a table',ctaSac:'The seven sacraments',ctaSacS:'Sacraments across 13 churches and groups',ctaTl:'Full timeline',ctaTlS:'120+ events from Pentecost to today',
+  ad:'AD',now:'today',
+  cmpT:'Denomination comparison tool',cmpL:'Choose the churches or groups to compare, then the criteria. The table updates instantly and can be printed or saved as PDF.',pick:'1. Choose churches / groups',crits:'2. Choose criteria',all:'All',none:'None',print:'Print / PDF',crit:'Criterion',pickMore:'Choose at least one church and one criterion.',
+  pre:[['Orthodox, Catholic, Protestant',['coptic','eastern','catholic','baptist']],['The two Orthodox families',['coptic','eastern']],['Protestant denominations',['lutheran','anglican','presbyterian','methodist','baptist','pentecostal']],['Orthodoxy vs modern groups',['coptic','adventist','jw','mormon','newage']]],
+  sacT:'Sacraments by church',sacL:'How each church or group views the seven sacraments. Tap a name to open the full comparison.',
+  leg:{y:'✔ Sacrament conveying grace',o:'○ Symbolic ordinance',r:'◐ Rite practised but not counted a sacrament',x:'✱ Practised with a very different meaning',n:'— Not present'},meaning:'Number & meaning',grp:'Church / group',
+  tlT:'Church history timeline',tlL:'Every event from the sections in date order. Filter by type and tap an event to open its section.',cent:c=>c+(c==1?'st':c==2?'nd':c==3?'rd':c>20&&c%10==1?'st':'th')+' century',
+ }};
+const FAMC={orth:'#7a1f2e',cath:'#b8891f',prot:'#1d3d96',cult:'#5b5b5b'};
+const ERAS=[
+ {ar:'العصر الرسولي',en:'Apostolic Age',y:[30,100],c:'#9a3b1c',ids:['origins','early']},
+ {ar:'عصر الاستشهاد',en:'Age of Martyrs',y:[100,313],c:'#b3261e',ids:['martyrdom','tradition','monasticism']},
+ {ar:'عصر المجامع',en:'Age of Councils',y:[313,451],c:'#1d3d96',ids:['councils']},
+ {ar:'الشرق المنقسم والعرب',en:'Divided East & Arabs',y:[451,1054],c:'#5b3a8c',ids:['chalcedon','arabs']},
+ {ar:'الانشقاق العظيم والعصور الوسطى',en:'Great Schism & Middle Ages',y:[1054,1517],c:'#8a5a00',ids:['schism1054']},
+ {ar:'الإصلاح والطوائف',en:'Reformation & denominations',y:[1517,1800],c:'#1f7a6b',ids:['reformation','orthodox','whyorth']},
+ {ar:'الجماعات الحديثة',en:'Modern groups',y:[1800,1950],c:'#5b5b5b',ids:['cults','adventist','jw','mormon','newage']},
+ {ar:'الكرازة المعاصرة',en:'Mission today',y:[1950,2026],c:'#0f6aa6',ids:['evangelism']}];
+let L=localStorage.getItem('ch-lang')||'ar';
+let D,S=[],byId={},IX={};
+const t=k=>T[L][k];
+const num=n=>L==='ar'?String(n).replace(/\d/g,d=>AD[d]):String(n);
+const nchar=c=>{if(/[ً-ٰٟـ]/.test(c))return '';if(/[أإآٱ]/.test(c))return 'ا';if(c==='ى'||c==='ئ')return 'ي';if(c==='ة')return 'ه';if(c==='ؤ')return 'و';const d=AD.indexOf(c);if(d>=0)return String(d);if(/[’‘]/.test(c))return "'";return c.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')};
+const norm=s=>{let o='';for(const c of s)o+=nchar(c);return o};
+const tx=o=>o[L];
+/* ---------- gallery & lightbox ---------- */
+let gi=0,LB=[],li=0;
+const prevA=()=>L==='ar'?'→':'←',nextA=()=>L==='ar'?'←':'→';
+function gcount(){const st=$('#strip');return st?st.children.length:0}
+function gshow(i,smooth){const st=$('#strip');if(!st)return;const n=st.children.length;gi=Math.max(0,Math.min(n-1,i));st.children[gi].scrollIntoView({behavior:smooth===false?'auto':'smooth',block:'nearest',inline:'start'});gsync()}
+function gsync(){const n=gcount();if(!n)return;$('#gc').textContent=num(gi+1)+' / '+num(n);$$('.gal .gnav [data-g]').forEach(b=>b.disabled=(+b.dataset.g<0?gi===0:gi===n-1));$$('.dots button').forEach((b,k)=>b.classList.toggle('on',k===gi))}
+function lbset(){$('#lbi').src=LB[li];$('#lbc').textContent=num(li+1)+' / '+num(LB.length);$('#lbp').disabled=li===0;$('#lbn').disabled=li===LB.length-1}
+function lbOpen(list,i){LB=list;li=i;$('#lb').classList.add('open');lbset();$('#lbx').focus()}
+function lbClose(){$('#lb').classList.remove('open')}
+function lbGo(d){li=Math.max(0,Math.min(LB.length-1,li+d));lbset();if(LB===galList())gshow(li,false)}
+let _gl=null;function galList(){return _gl}
+/* ---------- nav & pages ---------- */
+function navHtml(){let g='',h='<h4>'+esc(t('tools'))+'</h4>';
+ h+='<a href="#home" data-id="home" class="tool">⌂ '+esc(t('home'))+'</a><a href="#timeline" data-id="timeline" class="tool">⏳ '+esc(t('tl'))+'</a><a href="#compare" data-id="compare" class="tool">⇄ '+esc(t('cmp'))+'</a><a href="#sacraments" data-id="sacraments" class="tool">✝ '+esc(t('sac'))+'</a>';
+ for(const s of S){const gg=tx(s.group);if(gg!==g){g=gg;h+='<h4>'+esc(g)+'</h4>'}h+='<a href="#'+s.id+'" data-id="'+s.id+'">'+esc(tx(s.title))+'</a>'}return h}
+function home(){
+ const band=ERAS.map(e=>'<a class="era" href="#'+e.ids[0]+'" style="background:'+e.c+';flex-grow:'+(e.y[1]-e.y[0])+'" title="'+esc(e[L])+'">'+esc(e[L])+'<small>'+num(e.y[0])+'–'+(e.y[1]>2025?esc(t('now')):num(e.y[1]))+'</small></a>').join('');
+ const cards=ERAS.map(e=>'<div class="ecard" style="--c:'+e.c+'"><h3>'+esc(e[L])+'</h3><p>'+num(e.y[0])+'–'+(e.y[1]>2025?esc(t('now')):num(e.y[1]))+' '+esc(t('ad'))+'</p>'+e.ids.map(i=>'<a href="#'+i+'">'+esc(tx(byId[i].title))+'</a>').join('')+'</div>').join('');
+ const n=S.reduce((a,s)=>a+s.slides.length,0);
+ return '<p class="crumb">'+esc(t('home'))+'</p><h2 class="title">'+esc(t('heroT'))+'</h2><p class="lede">'+esc(t('hero')(num(S.length),num(n)))+'</p>'
+ +'<div class="tl"><div class="tlband">'+band+'</div><div class="tlax"><span>'+num(30)+' '+esc(t('ad'))+'</span><span>'+num(1000)+'</span><span>'+esc(t('now'))+'</span></div></div>'
+ +'<div class="ctas"><a class="cta" href="#compare"><span class="ic">⇄</span><div><b>'+esc(t('ctaCmp'))+'</b><span>'+esc(t('ctaCmpS'))+'</span></div></a><a class="cta" href="#sacraments"><span class="ic">✝</span><div><b>'+esc(t('ctaSac'))+'</b><span>'+esc(t('ctaSacS'))+'</span></div></a><a class="cta" href="#timeline"><span class="ic">⏳</span><div><b>'+esc(t('ctaTl'))+'</b><span>'+esc(t('ctaTlS'))+'</span></div></a></div>'
+ +'<div class="eras">'+cards+'</div>'}
+function gallery(s){if(!s.slides.length)return '';const n=s.slides.length;
+ return '<section class="gal"><div class="galhd"><div><b>'+esc(t('slides'))+'</b> <span>'+esc(t('slidesN')(num(n)))+'</span></div></div><div class="strip" id="strip">'
+ +s.slides.map((f,i)=>'<figure><img loading="lazy" data-i="'+i+'" src="slides/'+f+'" alt="'+esc(tx(s.title))+' '+num(i+1)+'" width="1000" height="750"></figure>').join('')+'</div>'
+ +'<div class="gnav"><button type="button" data-g="-1" aria-label="'+esc(t('pimg'))+'">'+prevA()+'</button><output id="gc"></output><button type="button" data-g="1" aria-label="'+esc(t('nimg'))+'">'+nextA()+'</button></div>'
+ +'<div class="dots">'+s.slides.map((f,i)=>'<button type="button" data-d="'+i+'">'+num(i+1)+'</button>').join('')+'</div></section>'}
+function digits(h){return L==='ar'?h:h}
+function page(s){const i=S.indexOf(s),p=S[i-1],n=S[i+1];
+ return '<p class="crumb">'+esc(tx(s.group))+'</p><h2 class="title">'+esc(tx(s.title))+'</h2><p class="sub">'+esc(tx(s.sub))+'</p>'+gallery(s)+'<article class="doc" id="doc">'+s.html[L]+'</article><div class="pn">'
+ +(p?'<a href="#'+p.id+'"><small>'+esc(t('prev'))+'</small>'+esc(tx(p.title))+'</a>':'<span></span>')+(n?'<a href="#'+n.id+'"><small>'+esc(t('next'))+'</small>'+esc(tx(n.title))+'</a>':'')+'</div>'}
+/* ---------- compare ---------- */
+const CK='ch-cmp-v1';let CS={g:['coptic','catholic','baptist','jw'],c:null};try{Object.assign(CS,JSON.parse(localStorage.getItem(CK)||'{}'))}catch(e){}
+if(!CS.c)CS.c=null;
+function saveCS(){try{localStorage.setItem(CK,JSON.stringify(CS))}catch(e){}}
+function cmpTable(gs,cs){
+ if(!gs.length||!cs.length)return '<p class="empty">'+esc(t('pickMore'))+'</p>';
+ const G=gs.map(id=>D.groups.find(g=>g.id===id));
+ let h='<div class="cmpwrap"><table class="cmp"><thead><tr><th>'+esc(t('crit'))+'</th>'+G.map(g=>'<th style="--c:'+FAMC[g.fam]+'">'+esc(g[L])+'</th>').join('')+'</tr></thead><tbody>';
+ for(const cg of D.critGroups){const ids=cg.ids.filter(x=>cs.includes(x));if(!ids.length)continue;
+  h+='<tr class="gh"><th colspan="'+(G.length+1)+'">'+esc(cg[L])+'</th></tr>';
+  for(const cid of ids){const c=D.crit.find(x=>x.id===cid);h+='<tr><th>'+esc(c[L])+'</th>'+G.map(g=>'<td>'+esc(D.cmp[g.id][cid][L==='ar'?0:1])+'</td>').join('')+'</tr>'}}
+ return h+'</tbody></table></div>'}
+function compare(){
+ const cs=CS.c||D.crit.map(c=>c.id);
+ const chips=D.groups.map(g=>'<label class="chip" style="--c:'+FAMC[g.fam]+'"><input type="checkbox" data-cg="'+g.id+'"'+(CS.g.includes(g.id)?' checked':'')+'><span>'+esc(g[L])+'</span></label>').join('');
+ const pres=t('pre').map((p,i)=>'<button type="button" data-pre="'+i+'">'+esc(p[0])+'</button>').join('')+'<button type="button" data-pre="all">'+esc(t('all'))+'</button><button type="button" data-pre="none">'+esc(t('none'))+'</button>';
+ const crit=D.critGroups.map(cg=>'<div class="cgrp"><b>'+esc(cg[L])+'</b><div class="chips">'+cg.ids.map(id=>{const c=D.crit.find(x=>x.id===id);return '<label class="chip"><input type="checkbox" data-cc="'+id+'"'+(cs.includes(id)?' checked':'')+'><span>'+esc(c[L])+'</span></label>'}).join('')+'</div></div>').join('')
+  +'<div class="presets"><button type="button" data-ca="1">'+esc(t('all'))+'</button><button type="button" data-ca="0">'+esc(t('none'))+'</button></div>';
+ return '<p class="crumb">'+esc(t('tools'))+'</p><h2 class="title">'+esc(t('cmpT'))+'</h2><p class="lede">'+esc(t('cmpL'))+'</p>'
+ +'<div class="cmpbox"><h3>'+esc(t('pick'))+'</h3><div class="chips">'+chips+'</div><div class="presets">'+pres+'</div></div>'
+ +'<details class="cmpbox"><summary><b>'+esc(t('crits'))+'</b></summary>'+crit+'</details>'
+ +'<p class="noprint"><button type="button" id="pr">🖨 '+esc(t('print'))+'</button></p><div id="cmpout">'+cmpTable(CS.g,cs)+'</div>'}
+function cmpRefresh(){const cs=CS.c||D.crit.map(c=>c.id);$('#cmpout').innerHTML=cmpTable(D.groups.map(g=>g.id).filter(i=>CS.g.includes(i)),cs);saveCS()}
+/* ---------- sacraments ---------- */
+const SYM={y:'✔',o:'○',r:'◐',x:'✱',n:'—'};
+function sacraments(){
+ const lg=t('leg');
+ let h='<p class="crumb">'+esc(t('tools'))+'</p><h2 class="title">'+esc(t('sacT'))+'</h2><p class="lede">'+esc(t('sacL'))+'</p><div class="legend">'+Object.keys(lg).map(k=>'<span>'+esc(lg[k])+'</span>').join('')+'</div>';
+ h+='<div class="cmpwrap"><table class="cmp"><thead><tr><th>'+esc(t('grp'))+'</th>'+D.sacr.map(s=>'<th style="--c:var(--band);min-width:90px">'+esc(s[L])+'</th>').join('')+'<th style="--c:var(--band)">'+esc(t('meaning'))+'</th></tr></thead><tbody>';
+ for(const g of D.groups){const m=D.sm[g.id];h+='<tr><th><a href="#compare" data-only="'+g.id+'" style="color:'+FAMC[g.fam]+'">'+esc(g[L])+'</a></th>'+[...m].map((k,i)=>'<td class="sm '+k+'" title="'+esc(lg[k])+'">'+SYM[k]+'</td>').join('')+'<td>'+esc(D.cmp[g.id].sacraments[L==='ar'?0:1])+'</td></tr>'}
+ h+='</tbody></table></div>';
+ h+='<h2 style="margin-top:34px">'+esc(L==='ar'?'تفاصيل المعمودية والإفخارستيا والكهنوت':'Details: baptism, Eucharist and priesthood')+'</h2>'+cmpTable(D.groups.map(g=>g.id),['baptism','eucharist','confession','clergy']);
+ return h}
+/* ---------- timeline ---------- */
+let TF=null;
+function timeline(){
+ const cats=Object.keys(D.cats);if(!TF)TF=new Set(cats);
+ let h='<p class="crumb">'+esc(t('tools'))+'</p><h2 class="title">'+esc(t('tlT'))+'</h2><p class="lede">'+esc(t('tlL'))+'</p><div class="tlf">'
+  +cats.map(c=>'<label class="chip" style="--c:'+D.cats[c].c+'"><input type="checkbox" data-tc="'+c+'"'+(TF.has(c)?' checked':'')+'><span>'+esc(D.cats[c][L])+'</span></label>').join('')+'</div><div id="tlout">'+tlList()+'</div>';
+ return h}
+function tlList(){let h='',cc=0;for(const e of D.tl){if(!TF.has(e.c))continue;const c=Math.floor((e.s-1)/100)+1;if(c!==cc){cc=c;h+='<h3 class="cent">'+esc(t('cent')(num(c)))+'</h3>'}
+ const cat=D.cats[e.c];h+='<div class="ev" style="--c:'+cat.c+'"><span class="y">'+esc(L==='ar'?e.ar_y:e.en_y)+'</span><a href="#'+e.l+'">'+esc(e[L])+'<small>'+esc(cat[L])+' · '+esc(tx(byId[e.l].title))+'</small></a></div>'}
+ return h||'<p class="empty">—</p>'}
+/* ---------- render ---------- */
+function render(){
+ const id=location.hash.slice(1)||'home';const s=byId[id];
+ const m=$('#main');
+ m.innerHTML=s?page(s):id==='compare'?compare():id==='sacraments'?sacraments():id==='timeline'?timeline():home();
+ gi=0;lbClose();_gl=null;
+ const st=$('#strip');if(st){_gl=[...st.querySelectorAll('img')].map(i=>i.src);let tm;st.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const w=st.clientWidth;const i=Math.round(Math.abs(st.scrollLeft)/w);if(i!==gi){gi=i;gsync()}},80)});gsync()}
+ $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
+ document.title=(s?tx(s.title)+' · ':(id!=='home'&&{compare:t('cmp'),sacraments:t('sac'),timeline:t('tl')}[id]?{compare:t('cmp'),sacraments:t('sac'),timeline:t('tl')}[id]+' · ':''))+t('title');
+ const md=$('.menu');if(md)md.open=false;
+}
+/* ---------- search ---------- */
+function blocks(root){return [...root.querySelectorAll('h1,h2,h3,h4,p,li,tr,blockquote')].filter(e=>!e.querySelector('p,li,tr'))}
+function buildIndex(){if(IX[L])return;const dp=new DOMParser(),out=[];for(const s of S){const doc=dp.parseFromString('<div>'+s.html[L]+'</div>','text/html');blocks(doc.body).forEach((e,k)=>{const x=e.textContent.replace(/\s+/g,' ').trim();if(x)out.push({s,k,t:x,n:norm(x)})})}
+ for(const g of D.groups)for(const c of D.crit){const v=D.cmp[g.id][c.id][L==='ar'?0:1];const x=g[L]+' — '+c[L]+': '+v;out.push({s:null,k:-1,t:x,n:norm(x),g:g.id})}
+ IX[L]=out}
+function snippet(x,words){let n='',map=[];[...x].forEach((c,i)=>{const r=nchar(c);for(const y of r){n+=y;map.push(i)}});
+ let ranges=[];for(const w of words){const p=n.indexOf(w);if(p>=0)ranges.push([map[p],map[p+w.length-1]+1])}
+ ranges.sort((a,b)=>a[0]-b[0]);const ch=[...x];const st=Math.max(0,(ranges[0]?ranges[0][0]:0)-70),en=Math.min(ch.length,st+260);
+ let o=st>0?'… ':'',i=st;for(const [a,b] of ranges){if(a<i||a>=en)continue;o+=esc(ch.slice(i,a).join(''))+'<mark>'+esc(ch.slice(a,Math.min(b,en)).join(''))+'</mark>';i=Math.min(b,en)}
+ return o+esc(ch.slice(i,en).join(''))+(en<ch.length?' …':'')}
+function search(q){const words=norm(q).split(/\s+/).filter(Boolean);if(!words.length){render();return}
+ buildIndex();const hits=IX[L].filter(x=>words.every(w=>x.n.includes(w)));const M=80;
+ const list=hits.slice(0,M).map(x=>x.s?'<li><a href="#'+x.s.id+'" data-k="'+x.k+'"><b>'+esc(tx(x.s.title))+'</b><p>'+snippet(x.t,words)+'</p></a></li>':'<li><a href="#compare" data-only="'+x.g+'"><b>'+esc(t('cmp'))+'</b><p>'+snippet(x.t,words)+'</p></a></li>').join('');
+ $('#main').innerHTML='<p class="crumb">'+esc(t('res'))+'</p><h2 class="title">«'+esc(q)+'»</h2><p class="lede">'+(hits.length?esc(t('hits')(num(hits.length),num(M))):'')+'</p>'+(hits.length?'<ul class="res">'+list+'</ul>':'<p class="empty">'+esc(t('nores'))+'</p>');
+ $$('nav a').forEach(a=>a.classList.remove('on'))}
+function jump(k){const d=$('#doc');if(!d)return;const b=blocks(d)[k];if(b){b.scrollIntoView({block:'center'});b.classList.add('flash')}}
+/* ---------- fonts ---------- */
+const FK='ch-font-v1',FDEF={bf:'Times New Roman',hf:'Times New Roman',tf:'Times New Roman',bz:17,hz:100,tz:100};let FS={...FDEF};try{Object.assign(FS,JSON.parse(localStorage.getItem(FK)||'{}'))}catch(e){}
+const FLIM={b:[13,28,1],h:[70,170,10],t:[70,170,10]};
+function fontPanel(){
+ const opts=[['Times New Roman','Times New Roman'],['Noto Naskh Arabic',L==='ar'?'نسخ':'Naskh'],['Amiri',L==='ar'?'أميري':'Amiri'],['Cairo',L==='ar'?'القاهرة':'Cairo'],['Tajawal',L==='ar'?'تجوال':'Tajawal'],['Reem Kufi',L==='ar'?'كوفي':'Kufi'],['Georgia','Georgia'],['Arial','Arial'],['Tahoma',t('devF')]].map(o=>'<option value="'+o[0]+'">'+esc(o[1])+'</option>').join('');
+ const fs=(k,lg)=>'<fieldset><legend>'+esc(lg)+'</legend><label for="'+k+'f">'+esc(t('fType'))+'</label><select id="'+k+'f">'+opts+'</select><label>'+esc(t('fSize'))+'</label><div class="fsz"><button type="button" data-k="'+k+'" data-d="-1" aria-label="'+esc(t('dec'))+'">−</button><output id="'+k+'o"></output><button type="button" data-k="'+k+'" data-d="1" aria-label="'+esc(t('inc'))+'">+</button></div></fieldset>';
+ $('#fp').innerHTML=fs('b',t('fBody'))+fs('h',t('fHead'))+fs('t',t('fTl'))+'<p style="margin:4px 0 0"><button type="button" id="fr">'+esc(t('fReset'))+'</button></p>';
+ ['b','h','t'].forEach(k=>$('#'+k+'f').addEventListener('change',e=>{FS[k+'f']=e.target.value;fontApply()}));
+ $$('#fp [data-k]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k,[lo,hi,s]=FLIM[k];FS[k+'z']=Math.min(hi,Math.max(lo,FS[k+'z']+s*(+b.dataset.d)));fontApply()}));
+ $('#fr').addEventListener('click',()=>{FS={...FDEF};fontApply()});
+ fontApply()}
+function fontApply(){const r=document.documentElement.style;r.setProperty('--font','"'+FS.bf+'"');r.setProperty('--hfont','"'+FS.hf+'"');r.setProperty('--tfont','"'+FS.tf+'"');r.setProperty('--fs',FS.bz+'px');r.setProperty('--hz',FS.hz/100);r.setProperty('--tz',FS.tz/100);
+ ['b','h','t'].forEach(k=>{const sel=$('#'+k+'f');if(sel)sel.value=FS[k+'f'];const o=$('#'+k+'o');if(o)o.textContent=k==='b'?num(FS.bz):num(FS[k+'z'])+(L==='ar'?'٪':'%')});try{localStorage.setItem(FK,JSON.stringify(FS))}catch(e){}}
+/* ---------- language ---------- */
+function applyLang(){
+ const h=document.documentElement;h.lang=L;h.dir=L==='ar'?'rtl':'ltr';
+ $('#htitle').textContent=t('title');$('#hsub').textContent=t('sub');$('#q').placeholder=t('search');$('#q').setAttribute('aria-label',t('search'));
+ $('#lang').textContent=t('lang');$('#lang').setAttribute('aria-label',t('langL'));$('#lang').title=t('langL');$('#fb').textContent=t('font');
+ $('#foot').textContent=t('foot');$('#lbx').setAttribute('aria-label',t('close'));$('#lbp').textContent=prevA();$('#lbn').textContent=nextA();$('#lbp').setAttribute('aria-label',t('pimg'));$('#lbn').setAttribute('aria-label',t('nimg'));
+ const nh=navHtml();$('#nav').innerHTML=nh;const md=$('.menu');if(md)md.innerHTML='<summary>'+esc(t('menu'))+'</summary><nav>'+nh+'</nav>';
+ fontPanel();
+ if($('#q').value)search($('#q').value);else render()}
+function init(){
+ S=D.sections;byId=Object.fromEntries(S.map(s=>[s.id,s]));
+ const det=document.createElement('details');det.className='menu';$('#main').before(det);
+ applyLang();
+ $('#lang').addEventListener('click',()=>{const y=scrollY;L=L==='ar'?'en':'ar';try{localStorage.setItem('ch-lang',L)}catch(e){}applyLang();scrollTo(0,y)});
+ addEventListener('hashchange',()=>{if($('#q').value)$('#q').value='';render();scrollTo(0,0)});
+ let tm;$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>search(e.target.value),160)});
+ $('#sf').addEventListener('submit',e=>{e.preventDefault();search($('#q').value)});
+ $('#main').addEventListener('change',e=>{const x=e.target;
+  if(x.dataset.cg){const id=x.dataset.cg;CS.g=x.checked?[...new Set([...CS.g,id])]:CS.g.filter(i=>i!==id);cmpRefresh()}
+  if(x.dataset.cc){const all=D.crit.map(c=>c.id);let cs=CS.c||all;cs=x.checked?[...new Set([...cs,x.dataset.cc])]:cs.filter(i=>i!==x.dataset.cc);CS.c=cs;cmpRefresh()}
+  if(x.dataset.tc){x.checked?TF.add(x.dataset.tc):TF.delete(x.dataset.tc);$('#tlout').innerHTML=tlList()}});
+ $('#main').addEventListener('click',e=>{
+  const pre=e.target.closest('[data-pre]');if(pre){const v=pre.dataset.pre;CS.g=v==='all'?D.groups.map(g=>g.id):v==='none'?[]:t('pre')[+v][1].slice();$$('[data-cg]').forEach(c=>c.checked=CS.g.includes(c.dataset.cg));cmpRefresh();return}
+  const ca=e.target.closest('[data-ca]');if(ca){CS.c=ca.dataset.ca==='1'?null:[];$$('[data-cc]').forEach(c=>c.checked=ca.dataset.ca==='1');cmpRefresh();return}
+  if(e.target.closest('#pr')){print();return}
+  const only=e.target.closest('[data-only]');if(only){CS.g=[only.dataset.only];CS.c=null;saveCS();if(location.hash==='#compare'){e.preventDefault();$('#q').value='';render()}return}
+  const g=e.target.closest('[data-g]');if(g){gshow(gi+Number(g.dataset.g));return}
+  const d=e.target.closest('.dots [data-d]');if(d){gshow(+d.dataset.d);return}
+  const im=e.target.closest('.strip img');if(im){gi=+im.dataset.i;lbOpen(_gl,gi);return}
+  const fi=e.target.closest('.fig img');if(fi){const list=$$('.doc .fig img');lbOpen(list.map(i=>i.src),list.indexOf(fi));return}
+  const r=e.target.closest('a[data-k]');if(r){e.preventDefault();const id=r.getAttribute('href').slice(1),k=+r.dataset.k;$('#q').value='';if(location.hash.slice(1)===id)render();else{history.pushState(null,'','#'+id);render()}requestAnimationFrame(()=>jump(k))}});
+ addEventListener('keydown',e=>{if(e.key==='Escape'){lbClose();return}if(document.activeElement===$('#q')||/SELECT|INPUT/.test(e.target.tagName))return;
+  const fwd=L==='ar'?'ArrowLeft':'ArrowRight',back=L==='ar'?'ArrowRight':'ArrowLeft';
+  if($('#lb').classList.contains('open')){if(e.key===fwd)lbGo(1);if(e.key===back)lbGo(-1);return}
+  if(!gcount())return;if(e.key===fwd){e.preventDefault();gshow(gi+1)}if(e.key===back){e.preventDefault();gshow(gi-1)}});
+ $('#lbp').addEventListener('click',()=>lbGo(-1));$('#lbn').addEventListener('click',()=>lbGo(1));$('#lbx').addEventListener('click',lbClose);$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
+ $('#fb').addEventListener('click',e=>{e.stopPropagation();const o=!$('#fp').classList.contains('open');$('#fp').classList.toggle('open',o);$('#fb').setAttribute('aria-expanded',o)});
+ document.addEventListener('click',e=>{if(!e.target.closest('#fp')&&e.target.id!=='fb'){$('#fp').classList.remove('open');$('#fb').setAttribute('aria-expanded','false')}});
+}
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;init()}).catch(()=>{$('#main').innerHTML='<p class="empty">تعذّر تحميل البيانات — Could not load data. Reload the page.</p>'});
+}
+</script>
+<script>if("serviceWorker"in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}))}</script>
+</body>
+</html>
